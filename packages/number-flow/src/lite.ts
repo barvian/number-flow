@@ -113,6 +113,9 @@ export default class NumberFlowLite extends ServerSafeHTMLElement implements Pro
 
 	private _data?: Data
 
+	/** @internal */
+	readonly numerals?: readonly string[]
+
 	/**
 	 * @internal
 	 */
@@ -136,6 +139,7 @@ export default class NumberFlowLite extends ServerSafeHTMLElement implements Pro
 		}
 
 		const { pre, integer, fraction, post, value } = data
+		;(this as Mutable).numerals = data.numerals
 
 		// Initialize if needed
 		if (!this.created) {
@@ -633,6 +637,7 @@ abstract class Char<P extends KeyedNumberPart = KeyedNumberPart> extends Animate
 
 export class Digit extends Char<KeyedDigitPart> {
 	private _numbers: HTMLSpanElement[]
+	private _numerals?: readonly string[]
 	readonly length: number
 
 	constructor(
@@ -645,7 +650,7 @@ export class Digit extends Char<KeyedDigitPart> {
 		const length = (section.flow.digits?.[pos]?.max ?? 9) + 1
 		const numbers = Array.from({ length }).map((_, i) => {
 			const num = createElement('span', { className: `digit__num` }, [
-				document.createTextNode(String(i))
+				document.createTextNode(section.flow.numerals?.[i] ?? String(i))
 			])
 			// Use the attribute for now because it has a little better browser support:
 			if (i !== value) num.setAttribute('inert', '')
@@ -666,6 +671,7 @@ export class Digit extends Char<KeyedDigitPart> {
 		super(section, value, el, props)
 
 		this._numbers = numbers
+		this._numerals = section.flow.numerals
 		this.length = length
 	}
 
@@ -687,9 +693,13 @@ export class Digit extends Char<KeyedDigitPart> {
 
 	update(value: KeyedDigitPart['value']) {
 		this.el.style.setProperty('--current', String(value))
-		this._numbers.forEach((num, i) =>
-			i === value ? num.removeAttribute('inert') : num.setAttribute('inert', '')
-		)
+		const { numerals } = this.flow
+		this._numbers.forEach((num, i) => {
+			if (this._numerals !== numerals) num.textContent = numerals?.[i] ?? String(i)
+			if (i === value) num.removeAttribute('inert')
+			else num.setAttribute('inert', '')
+		})
+		this._numerals = numerals
 		this.value = value
 	}
 
