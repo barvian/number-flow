@@ -692,6 +692,6 @@ if (prefersReducedMotion.matches) {
 </Match>
 
 * [Scientific](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#scientific) and [engineering](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#engineering) notations aren't supported.
-* [Non-Latin digits](https://github.com/barvian/number-flow/issues/8) and [RTL locales](https://github.com/barvian/number-flow/issues/93) aren't currently supported.
+* Non-Latin digits are supported, but [RTL ordering of symbols](https://github.com/barvian/number-flow/issues/93) isn't.
 * Backgrounds and borders on <Comp/> won't scale smoothly during transitions.
 <Match react>I'd recommend using [Motion for React](https://motion.dev/docs/react-quick-start) for these, as it's more composable than any built-in solution could be. See the Motion for React layout animations [example](/examples#motion-for-react).</Match>
