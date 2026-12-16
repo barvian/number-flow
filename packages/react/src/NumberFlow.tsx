@@ -216,7 +216,11 @@ const NumberFlow = React.forwardRef<NumberFlowElement, NumberFlowProps>(function
 	const group = React.useContext(NumberFlowGroupContext)
 	group?.useRegister(ref)
 
-	const localesString = React.useMemo(() => (locales ? JSON.stringify(locales) : ''), [locales])
+	// Intl.Locale objects stringify to {}, even with distinct language tags.
+	const localesString = React.useMemo(
+		() => JSON.stringify(Array.isArray(locales) ? locales.map(String) : locales?.toString()),
+		[locales]
+	)
 	const formatString = React.useMemo(() => (format ? JSON.stringify(format) : ''), [format])
 	const data = React.useMemo(() => {
 		const formatter = (formatters[`${localesString}:${formatString}`] ??= new Intl.NumberFormat(
