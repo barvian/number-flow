@@ -128,6 +128,15 @@ flow.format = { notation: 'compact' }
 
 The locale(s) for the number.
 
+<h3 id="dir">
+	<code>dir<Type>: <Union types={["'ltr'", "'rtl'"]} /></Type></code>
+	<Meta>Default: inferred from `locales`</Meta>
+</h3>
+
+The direction used to order the symbols around the number. It isn't inherited from the page, so set it if you want
+e.g. an English number to be laid out like the right-to-left text around it.
+<Match><Fragment slot="vanilla">Call `.update()` after changing it.</Fragment></Match>
+
 <h3>
 	<code><Match default="p" vanilla="numberP"/>refix<Type>: string</Type>, <Match default="s" vanilla="numberS"/>uffix<Type>: string</Type></code>
 </h3>
@@ -623,7 +632,7 @@ import { renderInnerHTML } from 'number-flow'
 	nonce="..."
 	set:html={renderInnerHTML(123, {
 		// Make sure to pass in the `locales`, `format`,
-		// `numberPrefix`, and `numberSuffix`
+		// `numberPrefix`, `numberSuffix`, and `dir`
 		// properties you're using:
 		locales: 'en-US',
 		format: { notation: 'compact' },
@@ -692,6 +701,5 @@ if (prefersReducedMotion.matches) {
 </Match>
 
 * [Scientific](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#scientific) and [engineering](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#engineering) notations aren't supported.
-* [Non-Latin digits](https://github.com/barvian/number-flow/issues/8) and [RTL locales](https://github.com/barvian/number-flow/issues/93) aren't currently supported.
 * Backgrounds and borders on <Comp/> won't scale smoothly during transitions.
 <Match react>I'd recommend using [Motion for React](https://motion.dev/docs/react-quick-start) for these, as it's more composable than any built-in solution could be. See the Motion for React layout animations [example](/examples#motion-for-react).</Match>

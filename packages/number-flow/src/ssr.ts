@@ -34,11 +34,14 @@ export const styles = css`
 	}
 `
 
-const renderPart = (part: KeyedNumberPart) =>
-	`<span class="${part.type === 'integer' || part.type === 'fraction' ? 'digit' : 'symbol'}" part="${part.type === 'integer' || part.type === 'fraction' ? `digit ${part.type}-digit` : `symbol ${part.type}`}">${part.value}</span>`
+const renderPart = (part: KeyedNumberPart, numerals?: readonly string[]) => {
+	const { type, value } = part
+	const digit = typeof value === 'number'
+	return `<span class="${digit ? 'digit' : 'symbol'}" part="${digit ? `digit ${type}-digit` : `symbol ${type}`}"${'dir' in part ? ` dir="${part.dir}"` : ''}>${digit && numerals ? numerals[value] : value}</span>`
+}
 
-const renderSection = (section: KeyedNumberPart[], part: string) =>
-	`<span part="${part}">${section.reduce((str, p) => str + renderPart(p), '')}</span>`
+const renderSection = (section: KeyedNumberPart[], part: string, numerals?: readonly string[]) =>
+	`<span part="${part}">${section.reduce((str, p) => str + renderPart(p, numerals), '')}</span>`
 
 export const renderFallbackStyles = (elementSuffix = '') => css`
 	:where(number-flow${elementSuffix}) {
@@ -61,8 +64,8 @@ export const renderInnerHTML = (
 			><style${nonce ? ` nonce="${nonce}"` : ''}>${styles}</style
 			><span role="img" aria-label="${data.valueAsString}"
 				>${renderSection(data.pre, 'left')}<span part="number" class="number"
-					>${renderSection(data.integer, 'integer')}${renderSection(data.fraction, 'fraction')}</span
+					>${renderSection(data.integer, 'integer', data.numerals)}${renderSection(data.fraction, 'fraction', data.numerals)}</span
 				>${renderSection(data.post, 'right')}</span
 			></template
 		><style${nonce ? ` nonce="${nonce}"` : ''}>${renderFallbackStyles(elementSuffix)}</style
-		><span>${data.valueAsString}</span>`
+		><span dir="${data.dir}">${data.valueAsString}</span>`
