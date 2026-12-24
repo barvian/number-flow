@@ -17,16 +17,18 @@ export const renderInnerHTML = (
 		format,
 		numberPrefix: prefix,
 		numberSuffix: suffix,
+		dir,
 		nonce
 	}: {
 		locales?: Intl.LocalesArgument
 		format?: Intl.NumberFormatOptions
 		numberPrefix?: string
 		numberSuffix?: string
+		dir?: 'ltr' | 'rtl' | 'auto'
 		nonce?: string
 	} = {}
 ) => {
-	const data = formatToData(value, new Intl.NumberFormat(locales, format), prefix, suffix)
+	const data = formatToData(value, new Intl.NumberFormat(locales, format), prefix, suffix, dir)
 
 	return defaultRenderInnerHTML(data, { nonce })
 }
@@ -79,7 +81,13 @@ export default class NumberFlow extends NumberFlowLite {
 		// For group, has to be before setting data:
 		this.dispatchEvent(new Event(UPDATE_EVENT, { bubbles: true }))
 
-		this.data = formatToData(this._value!, this._formatter!, this.numberPrefix, this.numberSuffix)
+		this.data = formatToData(
+			this._value!,
+			this._formatter!,
+			this.numberPrefix,
+			this.numberSuffix,
+			this.dir
+		)
 	}
 }
 

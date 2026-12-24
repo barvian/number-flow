@@ -79,7 +79,9 @@
 	// You're supposed to cache these between uses:
 	// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString
 	$: formatter = new Intl.NumberFormat(locales, format)
-	$: data = formatToData(value, formatter, prefix, suffix)
+	// Keep this in $$restProps so it's still set on the element:
+	$: dir = $$restProps.dir
+	$: data = formatToData(value, formatter, prefix, suffix, dir)
 
 	// Handle grouping. Keep as much logic in NumberFlowGroup.vue as possible
 	// for better tree-shaking:

@@ -37,7 +37,7 @@ export const styles = css`
 const renderPart = (part: KeyedNumberPart, numerals?: readonly string[]) => {
 	const { type, value } = part
 	const digit = typeof value === 'number'
-	return `<span class="${digit ? 'digit' : 'symbol'}" part="${digit ? `digit ${type}-digit` : `symbol ${type}`}">${digit && numerals ? numerals[value] : value}</span>`
+	return `<span class="${digit ? 'digit' : 'symbol'}" part="${digit ? `digit ${type}-digit` : `symbol ${type}`}"${'dir' in part ? ` dir="${part.dir}"` : ''}>${digit && numerals ? numerals[value] : value}</span>`
 }
 
 const renderSection = (section: KeyedNumberPart[], part: string, numerals?: readonly string[]) =>
@@ -68,4 +68,4 @@ export const renderInnerHTML = (
 				>${renderSection(data.post, 'right')}</span
 			></template
 		><style${nonce ? ` nonce="${nonce}"` : ''}>${renderFallbackStyles(elementSuffix)}</style
-		><span>${data.valueAsString}</span>`
+		><span dir="${data.dir}">${data.valueAsString}</span>`

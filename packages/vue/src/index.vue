@@ -16,6 +16,7 @@ type Props = Partial<NumberFlowProps> & {
 	value: Value
 	prefix?: string
 	suffix?: string
+	dir?: 'ltr' | 'rtl' | 'auto'
 	nonce?: string
 	willChange?: boolean
 }
@@ -29,6 +30,7 @@ const {
 	value,
 	prefix,
 	suffix,
+	dir,
 	nonce,
 	// Couldn't find docs on this, but needs wrapper function to work:
 	trend = () => NumberFlowLite.defaultProps.trend,
@@ -58,7 +60,7 @@ const emit = defineEmits<{
 // You're supposed to cache these between uses:
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString
 const formatter = computed(() => new Intl.NumberFormat(locales, format))
-const data = computed(() => formatToData(value, formatter.value, prefix, suffix))
+const data = computed(() => formatToData(value, formatter.value, prefix, suffix, dir))
 
 // Putting this in the v-html attribute ruined tree-shaking
 const html = BROWSER ? undefined : renderInnerHTML(data.value, { nonce, elementSuffix: '-vue' })
@@ -82,6 +84,7 @@ register?.(el, data)
 		:opacityTiming
 		:respectMotionPreference
 		:nonce
+		:dir
 		:data-will-change="willChange ? '' : undefined"
 		:digits
 		v-html="html"

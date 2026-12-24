@@ -393,7 +393,7 @@ abstract class Section {
 						...props,
 						onRemove: this.onCharRemove(part.key)
 					})
-				: new Sym(this, part.type, part.value, {
+				: new Sym(this, part.type, part.value, part.dir, {
 						...props,
 						onRemove: this.onCharRemove(part.key)
 					})
@@ -460,12 +460,12 @@ abstract class Section {
 		}
 		// Update added children to their initial value (we start them at 0)
 		added.forEach((comp, part) => {
-			comp.update(part.value)
+			comp.update(part.value, 'dir' in part ? part.dir : undefined)
 		})
 
 		// Update any updated children
 		updated.forEach((comp, part) => {
-			comp.update(part.value)
+			comp.update(part.value, 'dir' in part ? part.dir : undefined)
 		})
 	}
 
@@ -631,7 +631,7 @@ abstract class Char<P extends KeyedNumberPart = KeyedNumberPart> extends Animate
 	}
 
 	abstract willUpdate(parentRect: DOMRect): void
-	abstract update(value: P['value']): void
+	abstract update(value: P['value'], dir?: KeyedSymbolPart['dir']): void
 	abstract didUpdate(parentRect: DOMRect): void
 }
 
@@ -695,7 +695,7 @@ export class Digit extends Char<KeyedDigitPart> {
 		this.el.style.setProperty('--current', String(value))
 		const { numerals } = this.flow
 		this._numbers.forEach((num, i) => {
-			if (this._numerals !== numerals) num.textContent = numerals?.[i] ?? String(i)
+			if (this._numerals?.[i] !== numerals?.[i]) num.textContent = numerals?.[i] ?? String(i)
 			if (i === value) num.removeAttribute('inert')
 			else num.setAttribute('inert', '')
 		})
@@ -767,6 +767,7 @@ class Sym extends Char<KeyedSymbolPart> {
 		section: Section,
 		private type: KeyedSymbolPart['type'],
 		value: KeyedSymbolPart['value'],
+		dir: KeyedSymbolPart['dir'],
 		props?: CharProps
 	) {
 		const val = createElement('span', {
@@ -792,6 +793,12 @@ class Sym extends Char<KeyedSymbolPart> {
 				onRemove: this._onChildRemove(value)
 			})
 		)
+		this._setDir(dir)
+	}
+
+	// Skip if it's unchanged to avoid adding empty attributes
+	private _setDir(dir: KeyedSymbolPart['dir']) {
+		if (this.el.dir !== (dir ?? '')) this.el.dir = dir ?? ''
 	}
 
 	private _children = new Map<KeyedSymbolPart['value'], AnimatePresence>()
@@ -811,7 +818,8 @@ class Sym extends Char<KeyedSymbolPart> {
 			this._children.delete(key)
 		}
 
-	update(value: KeyedSymbolPart['value']) {
+	update(value: KeyedSymbolPart['value'], dir?: KeyedSymbolPart['dir']) {
+		this._setDir(dir)
 		if (this.value !== value) {
 			// Pop the current value:
 			const current = this._children.get(this.value)
