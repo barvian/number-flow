@@ -15,6 +15,8 @@ test('renders the correct parts', async ({ page }) => {
 	await expect(flow.locator('[part~=integer-digit]')).toHaveCount(2)
 	await expect(flow.locator('[part~=fraction-digit]')).toHaveCount(2)
 	await expect(flow.locator('[part~=digit]')).toHaveCount(4)
+	await expect(flow.locator('[part~=digit-value]:not([inert])')).toHaveCount(4)
+	await expect(flow.locator('[part~=symbol-value]')).toHaveCount(4)
 	await expect(flow.locator('[part~=suffix]')).toBeAttached()
 	await expect(flow.locator('[part~=right]')).toBeAttached()
 })
