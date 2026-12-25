@@ -644,7 +644,7 @@ export class Digit extends Char<KeyedDigitPart> {
 	) {
 		const length = (section.flow.digits?.[pos]?.max ?? 9) + 1
 		const numbers = Array.from({ length }).map((_, i) => {
-			const num = createElement('span', { className: `digit__num` }, [
+			const num = createElement('span', { part: 'digit-value', className: `digit__num` }, [
 				document.createTextNode(String(i))
 			])
 			// Use the attribute for now because it has a little better browser support:
@@ -760,6 +760,7 @@ class Sym extends Char<KeyedSymbolPart> {
 		props?: CharProps
 	) {
 		const val = createElement('span', {
+			part: 'symbol-value',
 			className: 'symbol__value',
 			textContent: value
 		})
@@ -814,6 +815,7 @@ class Sym extends Char<KeyedSymbolPart> {
 			} else {
 				// Otherwise, create a new one:
 				const newVal = createElement('span', {
+					part: 'symbol-value',
 					className: 'symbol__value',
 					textContent: value
 				})
