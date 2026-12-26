@@ -1,0 +1,308 @@
+{
+	"1861891285000577303": {
+		"id_str": "1861891285000577303",
+		"text": "Utterly surreal to see 𝕏 using NumberFlow. This site has been so important to me; I'm grateful I could give back even in a small way 🙏 ",
+		"display_text_range": [0, 135],
+		"entities": {
+			"user_mentions": []
+		},
+		"user": {
+			"name": "Max Barvian",
+			"screen_name": "mbarvian",
+			"profile_image_url_https": "https://pbs.twimg.com/profile_images/2086199913759850496/PwVxyFSh_normal.jpg",
+			"is_blue_verified": true
+		},
+		"favorite_count": 490,
+		"mediaDetails": [
+			{
+				"type": "video",
+				"media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1861891185335537664/pu/img/1uvqFE1J58vPgiJK.jpg",
+				"original_info": {
+					"width": 1045,
+					"height": 794
+				},
+				"video_info": {
+					"variants": [
+						{
+							"content_type": "video/mp4",
+							"url": "https://video.twimg.com/ext_tw_video/1861891185335537664/pu/vid/avc1/472x360/SEDzXcdypnWBl166.mp4?tag=12"
+						}
+					]
+				}
+			}
+		]
+	},
+	"1900480380097933349": {
+		"id_str": "1900480380097933349",
+		"text": "ui when a card is selected\n\nanimations done with motion, tailwind and NumberFlow",
+		"display_text_range": [0, 80],
+		"entities": {
+			"user_mentions": []
+		},
+		"user": {
+			"name": "p4n",
+			"screen_name": "p4nthera_",
+			"profile_image_url_https": "https://pbs.twimg.com/profile_images/1950963409656160256/iPy1BuS__normal.jpg",
+			"is_blue_verified": false
+		},
+		"favorite_count": 1900,
+		"mediaDetails": [
+			{
+				"type": "video",
+				"media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1900479711622447104/pu/img/mOCNsZabvLlFUf6p.jpg",
+				"original_info": {
+					"width": 1280,
+					"height": 711
+				},
+				"video_info": {
+					"variants": [
+						{
+							"content_type": "video/mp4",
+							"url": "https://video.twimg.com/ext_tw_video/1900479711622447104/pu/vid/avc1/648x360/TsZsNBIm3tgVGbyk.mp4?tag=12"
+						}
+					]
+				}
+			}
+		]
+	},
+	"1860956737974804866": {
+		"id_str": "1860956737974804866",
+		"text": "I love this number animation package `@number-flow/react` from @MBarvian",
+		"display_text_range": [0, 72],
+		"entities": {
+			"user_mentions": [
+				{
+					"indices": [38, 45],
+					"screen_name": "number"
+				},
+				{
+					"indices": [63, 72],
+					"screen_name": "MBarvian"
+				}
+			]
+		},
+		"user": {
+			"name": "Pontus Abrahamsson",
+			"screen_name": "pontusab",
+			"profile_image_url_https": "https://pbs.twimg.com/profile_images/1755611130368770048/JwLEqyeo_normal.jpg",
+			"is_blue_verified": true
+		},
+		"favorite_count": 610,
+		"mediaDetails": [
+			{
+				"type": "video",
+				"media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1860956718949429248/img/b7vaTn4nGv7V09cG.jpg",
+				"original_info": {
+					"width": 43,
+					"height": 30
+				},
+				"video_info": {
+					"variants": [
+						{
+							"content_type": "video/mp4",
+							"url": "https://video.twimg.com/amplify_video/1860956718949429248/vid/avc1/516x360/_ARS3NljoNwWvreM.mp4?tag=14"
+						}
+					]
+				}
+			}
+		]
+	},
+	"1861923025131888901": {
+		"id_str": "1861923025131888901",
+		"text": "Made by Framer Motion and Tailwind CSS\n\nInspired by @tweetbylokki",
+		"display_text_range": [0, 65],
+		"entities": {
+			"user_mentions": [
+				{
+					"indices": [52, 65],
+					"screen_name": "tweetbylokki"
+				}
+			]
+		},
+		"user": {
+			"name": "Ali Samadi",
+			"screen_name": "alisamadi__",
+			"profile_image_url_https": "https://pbs.twimg.com/profile_images/2027922788993101824/laDv_xK2_normal.jpg",
+			"is_blue_verified": false
+		},
+		"favorite_count": 762,
+		"mediaDetails": [
+			{
+				"type": "video",
+				"media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1861922973399367680/img/PRcnCc1hZqKCthsF.jpg",
+				"original_info": {
+					"width": 863,
+					"height": 540
+				},
+				"video_info": {
+					"variants": [
+						{
+							"content_type": "video/mp4",
+							"url": "https://video.twimg.com/amplify_video/1861922973399367680/vid/avc1/574x360/MsJH8Gw2mjbXMAzz.mp4?tag=14"
+						}
+					]
+				}
+			}
+		]
+	},
+	"1837159796564447380": {
+		"id_str": "1837159796564447380",
+		"text": "Fluid delete button\n\nMade with SVG filters and Framer Motion. Countdown using MotionNumber by @MBarvian",
+		"display_text_range": [0, 103],
+		"entities": {
+			"user_mentions": [
+				{
+					"indices": [94, 103],
+					"screen_name": "mbarvian"
+				}
+			]
+		},
+		"user": {
+			"name": "Michael Sommer",
+			"screen_name": "mikesommersby",
+			"profile_image_url_https": "https://pbs.twimg.com/profile_images/1854459743730827278/hBnyQ9m-_normal.png",
+			"is_blue_verified": false
+		},
+		"favorite_count": 741,
+		"mediaDetails": [
+			{
+				"type": "video",
+				"media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1837130878222323712/pu/img/uHxuhmIzDvFYpada.jpg",
+				"original_info": {
+					"width": 719,
+					"height": 540
+				},
+				"video_info": {
+					"variants": [
+						{
+							"content_type": "video/mp4",
+							"url": "https://video.twimg.com/ext_tw_video/1837130878222323712/pu/vid/avc1/958x720/K0kxt_p0ZC2fuN4n.mp4?tag=14"
+						}
+					]
+				}
+			}
+		]
+	},
+	"1862193333550162190": {
+		"id_str": "1862193333550162190",
+		"text": "Just found my new favorite OSS library: @​number-flow/react by @MBarvian\n\nIt’s a React component for you to create seamless animations for your number transitions (link in 🧵)\n\nJust added it to @dubdotco in &lt;10 mins and it looks absolutely gorgeous 😍 ",
+		"display_text_range": [0, 253],
+		"entities": {
+			"user_mentions": [
+				{
+					"indices": [63, 72],
+					"screen_name": "MBarvian"
+				},
+				{
+					"indices": [193, 202],
+					"screen_name": "dubdotco"
+				}
+			]
+		},
+		"user": {
+			"name": "Steven Tey",
+			"screen_name": "steventey",
+			"profile_image_url_https": "https://pbs.twimg.com/profile_images/1923813473240203264/owJG92AC_normal.jpg",
+			"is_blue_verified": true
+		},
+		"favorite_count": 236,
+		"mediaDetails": [
+			{
+				"type": "video",
+				"media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1862193319381479424/img/C86fr5PogH96qkeC.jpg",
+				"original_info": {
+					"width": 503,
+					"height": 343
+				},
+				"video_info": {
+					"variants": [
+						{
+							"content_type": "video/mp4",
+							"url": "https://video.twimg.com/amplify_video/1862193319381479424/vid/avc1/526x360/ij3sh0jhjEBpK9tX.mp4?tag=14"
+						}
+					]
+				}
+			}
+		]
+	},
+	"1856379776849907797": {
+		"id_str": "1856379776849907797",
+		"text": "Today I (re)build a range slider 🎚️ based on the initial version of @necatikcl – but with a little twist. \n\nFeatures:\n- Suffixes, like \"min\" or \"h\"\n- Native browser support (with little css animations)\n- Built with React.js\n- Uses Number-Flow by @MBarvian \n\nTo be tested soon on ",
+		"display_text_range": [0, 279],
+		"entities": {
+			"user_mentions": [
+				{
+					"indices": [68, 78],
+					"screen_name": "necatikcl"
+				},
+				{
+					"indices": [246, 255],
+					"screen_name": "mbarvian"
+				}
+			]
+		},
+		"user": {
+			"name": "nick",
+			"screen_name": "n___vc",
+			"profile_image_url_https": "https://pbs.twimg.com/profile_images/2082732886591991808/ZUomAxul_normal.jpg",
+			"is_blue_verified": true
+		},
+		"favorite_count": 342,
+		"mediaDetails": [
+			{
+				"type": "video",
+				"media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1856378718786146304/pu/img/sfXxep8O1Ou-l9he.jpg",
+				"original_info": {
+					"width": 496,
+					"height": 289
+				},
+				"video_info": {
+					"variants": [
+						{
+							"content_type": "video/mp4",
+							"url": "https://video.twimg.com/ext_tw_video/1856378718786146304/pu/vid/avc1/616x360/u8ygBtjak0XyPCfG.mp4?tag=12"
+						}
+					]
+				}
+			}
+		]
+	},
+	"1827742960672489594": {
+		"id_str": "1827742960672489594",
+		"text": "A pull-to-refresh interaction.\n\nMade with Tailwind, Framer Motion and Motion Number by @MBarvian.",
+		"display_text_range": [0, 97],
+		"entities": {
+			"user_mentions": [
+				{
+					"indices": [87, 96],
+					"screen_name": "MBarvian"
+				}
+			]
+		},
+		"user": {
+			"name": "Preet",
+			"screen_name": "wickedmishra",
+			"profile_image_url_https": "https://pbs.twimg.com/profile_images/2121906040421978112/jApdeX39_normal.jpg",
+			"is_blue_verified": true
+		},
+		"favorite_count": 257,
+		"mediaDetails": [
+			{
+				"type": "video",
+				"media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1827742634213015553/pu/img/bsFyWsikxkowD2AU.jpg",
+				"original_info": {
+					"width": 4,
+					"height": 3
+				},
+				"video_info": {
+					"variants": [
+						{
+							"content_type": "video/mp4",
+							"url": "https://video.twimg.com/ext_tw_video/1827742634213015553/pu/vid/avc1/960x720/EP_3vYcq0ky3LrGg.mp4?tag=14"
+						}
+					]
+				}
+			}
+		]
+	}
+}

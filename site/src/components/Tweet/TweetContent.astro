@@ -4,12 +4,10 @@ import EmbeddedTweet from './twitter-theme/EmbeddedTweet.astro'
 interface Props {
 	id: string
 	autoplay?: boolean
-	fetchOptions?: RequestInit
-	onError?: ((error: any) => any) | undefined
 }
 
-const { id, fetchOptions, autoplay } = Astro.props
-const tweet = await getTweet(id, fetchOptions)
+const { id, autoplay } = Astro.props
+const tweet = getTweet(id)
 ---
 
 <EmbeddedTweet {autoplay} tweet={tweet} />
