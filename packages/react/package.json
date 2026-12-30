@@ -50,7 +50,7 @@
 	"scripts": {
 		"build": "bunchee --tsconfig tsconfig.build.json",
 		"dev": "bunchee --watch",
-		"test": "pnpm -r --workspace-concurrency 1 --filter=\"./test/apps/*\" test"
+		"test": "node --test test/locales.test.mjs && pnpm -r --workspace-concurrency 1 --filter=\"./test/apps/*\" test"
 	},
 	"dependencies": {
 		"esm-env": "^1.1.4",
