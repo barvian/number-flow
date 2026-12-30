@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { renderInnerHTML } from 'number-flow'
+---
+
+<Layout>
+	<div>
+		<number-flow
+			data-testid="locale"
+			set:html={renderInnerHTML(-1234.5, {
+				locales: 'he-IL',
+				format: { style: 'currency', currency: 'ILS' }
+			})}
+		/>
+	</div>
+	<div>
+		<number-flow
+			data-testid="dir"
+			set:html={renderInnerHTML(-5, {
+				locales: 'en-US',
+				format: { style: 'unit', unit: 'kilometer' }
+			})}
+		/>
+	</div>
+	<button id="change">Change</button>
+</Layout>
+
+<script>
+	import 'number-flow'
+
+	const [locale, dir] = document.getElementsByTagName('number-flow')
+	if (locale && dir) {
+		locale.locales = 'he-IL'
+		locale.format = { style: 'currency', currency: 'ILS' }
+		locale.update(-1234.5)
+
+		dir.locales = 'en-US'
+		dir.format = { style: 'unit', unit: 'kilometer' }
+		dir.update(-5)
+
+		document.getElementById('change')?.addEventListener('click', () => {
+			locale.update(99)
+			dir.dir = 'rtl'
+			dir.update()
+		})
+	}
+</script>

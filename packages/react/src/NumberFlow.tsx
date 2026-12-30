@@ -208,7 +208,7 @@ export type NumberFlowProps = BaseProps & {
 }
 
 const NumberFlow = React.forwardRef<NumberFlowElement, NumberFlowProps>(function NumberFlow(
-	{ value, locales, format, prefix, suffix, ...props },
+	{ value, locales, format, prefix, suffix, dir, ...props },
 	_ref
 ) {
 	React.useImperativeHandle(_ref, () => ref.current!, [])
@@ -223,10 +223,10 @@ const NumberFlow = React.forwardRef<NumberFlowElement, NumberFlowProps>(function
 			locales,
 			format
 		))
-		return formatToData(value, formatter, prefix, suffix)
-	}, [value, localesString, formatString, prefix, suffix])
+		return formatToData(value, formatter, prefix, suffix, dir)
+	}, [value, localesString, formatString, prefix, suffix, dir])
 
-	return <NumberFlowImpl {...props} group={group} data={data} innerRef={ref} />
+	return <NumberFlowImpl {...props} dir={dir} group={group} data={data} innerRef={ref} />
 })
 
 export default NumberFlow
