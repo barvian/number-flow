@@ -490,6 +490,42 @@ You can use your browser's inspector to see which [`part` attributes](https://de
 are available to style. Note that changing the `font-size` of digits is difficult
 due to the CSS techniques NumberFlow uses.
 
+Chrome and Safari apply your page's `::selection` styles to NumberFlow, but Firefox doesn't.
+To match them in Firefox, style the parts that hold the text:
+
+<Match react>
+```css
+number-flow-react::part(digit-value)::selection,
+number-flow-react::part(symbol-value)::selection {
+	background: var(--selection);
+}
+```
+</Match>
+<Match vue>
+```css
+number-flow-vue::part(digit-value)::selection,
+number-flow-vue::part(symbol-value)::selection {
+	background: var(--selection);
+}
+```
+</Match>
+<Match svelte>
+```css
+number-flow-svelte::part(digit-value)::selection,
+number-flow-svelte::part(symbol-value)::selection {
+	background: var(--selection);
+}
+```
+</Match>
+<Match vanilla>
+```css
+number-flow::part(digit-value)::selection,
+number-flow::part(symbol-value)::selection {
+	background: var(--selection);
+}
+```
+</Match>
+
 <Note class="mb-[2.7em]">
 `::part` styles may cause a flash of unstyled content in [old browsers](https://caniuse.com/declarative-shadow-dom).
 <details>
