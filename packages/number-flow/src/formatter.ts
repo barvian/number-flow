@@ -29,6 +29,8 @@ export type Value = Exclude<
 	bigint | undefined
 >
 
+const numeralSets: Record<string, readonly string[]> = {}
+
 export function formatToData(
 	value: Value,
 	formatter: Intl.NumberFormat,
@@ -50,6 +52,23 @@ export function formatToData(
 	const generateKey = (type: NumberPartType) =>
 		`${type}:${(counts[type] = (counts[type] ?? -1) + 1)}`
 
+	// Keep spin arithmetic numeric. Only look up a numbering system when we encounter
+	// a non-ASCII digit, without inheriting rounding, grouping or currency options.
+	let numerals: readonly string[] | undefined
+	const digitValue = (digit: string) => {
+		const n = Number(digit)
+		if (!Number.isNaN(n)) return n
+		if (!numerals) {
+			const { numberingSystem } = formatter.resolvedOptions()
+			numerals = numeralSets[numberingSystem] ??= Object.freeze(
+				Array.from(
+					new Intl.NumberFormat('en', { numberingSystem, useGrouping: false }).format(9876543210)
+				).reverse()
+			)
+		}
+		return numerals.indexOf(digit)
+	}
+
 	let valueAsString = ''
 	let seenInteger = false,
 		seenDecimal = false
@@ -62,21 +81,21 @@ export function formatToData(
 
 		if (type === 'integer') {
 			seenInteger = true
-			_integer.push(...part.value.split('').map((d) => ({ type, value: parseInt(d) })))
+			for (const d of part.value) _integer.push({ type, value: digitValue(d) })
 		} else if (type === 'group') {
 			_integer.push({ type, value: part.value })
 		} else if (type === 'decimal') {
 			seenDecimal = true
 			fraction.push({ type, value: part.value, key: generateKey(type) })
 		} else if (type === 'fraction') {
-			fraction.push(
-				...part.value.split('').map((d) => ({
+			for (const d of part.value) {
+				fraction.push({
 					type,
-					value: parseInt(d),
+					value: digitValue(d),
 					key: generateKey(type),
 					pos: -1 - counts[type]!
-				}))
-			)
+				})
+			}
 		} else {
 			;(seenInteger || seenDecimal ? post : pre).push({
 				type,
@@ -109,6 +128,7 @@ export function formatToData(
 		integer,
 		fraction,
 		post,
+		...(numerals && { numerals }),
 		valueAsString,
 		value: typeof value == 'string' ? parseFloat(value) : value
 	}
